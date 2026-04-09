@@ -1,0 +1,60 @@
+﻿## Visual Studio Ignore Rules
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio 2015/2017/2019/2022 cache and settings
+.vs/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# NuGet Packages
+*.nupkg
+**/packages/*
+!**/packages/repositories.config
+
+# Unit Tests
+TestResults/
+*.trx
+
+# Roslyn cache directories
+*.SelectorEngine.cache
+
+# Project-specific overrides
+[Mm]icrosoft.LightSwitch.Build.Tasks.targets
+
+# Windows thumbnails
+Thumbs.db
+ehthumbs.db
+
+# Visual Studio Code
+.vscode/
+
+# Web Publishing (Publish Profiles)
+*.pubxml
+*.pubxml.user
+
+# Azure and Cloud Service projects
+*.ccproj
+*.cscfg
+*.csdef
+
+# Others
+*.log
+*.cache
+*.temp
+*.tmp
+Scripts/
+Content/

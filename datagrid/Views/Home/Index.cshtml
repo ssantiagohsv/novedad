@@ -1,0 +1,155 @@
+﻿@model IEnumerable<datagrid.Models.Order>
+
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<main class="dx-layout">
+
+    <div class="dx-header">
+        <div>
+            <h2>Órdenes</h2>
+        </div>
+
+        <div class="dx-header-actions">
+
+            <button id="btnAdd" class="btn-primary">Nueva Orden</button>
+        </div>
+    </div>
+
+
+    <div class="dx-card">
+        @(Html.DevExtreme().DataGrid<datagrid.Models.Order>()
+                        .ID("gridContainer")
+                        .DataSource(Model)
+                        .ShowBorders(false)
+                        .RowAlternationEnabled(false)
+                        .HoverStateEnabled(true)
+                        .ColumnAutoWidth(true)
+
+                        .Paging(p => p.PageSize(12))
+                        .Pager(p => {
+                            p.ShowInfo(true).InfoText("Página {0} de {1} ({2} items)");
+                            p.ShowNavigationButtons(true);
+                        })
+
+                        .Columns(columns => {
+                        columns.AddFor(m => m.OrderNumber)
+                .Width(130).CssClass("order_colum")
+                .Alignment(HorizontalAlignment.Center);
+
+                        columns.AddFor(m => m.OrderDate)
+                .SortOrder(SortOrder.Desc)
+                .Alignment(HorizontalAlignment.Center);
+
+                        columns.AddFor(m => m.SaleAmount)
+                .Alignment(HorizontalAlignment.Center)
+                .Format(Format.Currency);
+
+                        columns.AddFor(m => m.Employee)
+                .Alignment(HorizontalAlignment.Center);
+                        columns.AddFor(m => m.CustomerStoreCity)
+                .Alignment(HorizontalAlignment.Center);
+                        columns.AddFor(m => m.CustomerStoreState)
+                .Alignment(HorizontalAlignment.Center);
+                        columns.Add().FormItem(f => f.Visible(false))
+                            .AllowEditing(false).Alignment(HorizontalAlignment.Center)
+                .Caption("")
+                .Width(180)
+                .CellTemplate(@<text>
+        <a href="javascript:void(0);" onclick="editRow(<%- rowIndex %>)">
+            <i class="dx-icon dx-icon-edit"></i>
+        </a>
+
+        <a href="javascript:void(0);" onclick="deleteRow(<%- rowIndex %>)">
+            <i class="dx-icon dx-icon-trash"></i>
+        </a>
+
+<a href="javascript:void(0);" onclick="customAction(<%- JSON.stringify(data) %>)">
+    <i class="dx-icon dx-icon-preferences"></i>
+</a>
+    </text>);
+
+
+            })
+            .Editing(e => e.Mode(GridEditMode.Popup)
+
+                .Popup(p => p
+                   .Title("Agregar/Modificar")
+                   .ShowTitle(true)
+                   .Width(700)
+                   .Height(345)
+                   .Position(pos => pos
+                      .My(HorizontalAlignment.Center, VerticalAlignment.Center)
+                      .At(HorizontalAlignment.Center, VerticalAlignment.Center)
+                      .Of(new JS("window"))
+                   )
+                )
+
+            )
+                .OnEditingStart("onEditingStart")
+    .OnInitNewRow("onInitNewRow")
+        )
+    </div>
+
+
+
+    @(Html.DevExtreme().Popup()
+    .ID("popupEstado")
+    .Title("Cerrar")
+    .Width(400)
+    .Height(300)
+    .ShowTitle(true)
+    .Visible(false)
+    .ContentTemplate(@<text>
+        <div>
+            <label>Observación</label>
+            @(Html.DevExtreme().TextArea()
+                .ID("observacion")
+                .Height(100)
+            )
+        </div>
+
+    </text>)
+)
+
+</main>
+
+
+<script>
+    $("#btnAdd").on("click", function () {
+        $("#gridContainer").dxDataGrid("instance").addRow();
+    });
+    function editRow(index) {
+        var grid = $("#gridContainer").dxDataGrid("instance");
+        grid.editRow(index);
+    }
+
+    function deleteRow(index) {
+        var grid = $("#gridContainer").dxDataGrid("instance");
+        grid.deleteRow(index);
+    }
+
+ 
+
+    function customAction(data) {
+
+
+        $("#popupEstado")
+            .dxPopup("instance")
+            .show();
+    }
+
+    function setPopupTitle(title) {
+        setTimeout(function () {
+            $(".dx-popup-title .dx-toolbar-label").text(title);
+        }, 0);
+    }
+    function onEditingStart(e) {
+        setPopupTitle("Editar");
+    }
+
+    function onInitNewRow(e) {
+        setPopupTitle("Agregar");
+    }
+</script>
